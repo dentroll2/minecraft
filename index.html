@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Подбор сборок Minecraft</title>
+</head>
+<body>
+  <h1>Подбери сборку под свой ПК</h1>
+  <p>Выбери видеокарту и версию игры — я предложу шейдеры, моды и текстурпаки.</p>
+
+  <select id="gpu">
+    <option value="weak">Слабая (встроенная, GT 1030)</option>
+    <option value="mid">Средняя (GTX 1650, RTX 3050)</option>
+    <option value="strong">Мощная (RTX 3060 и выше)</option>
+  </select>
+
+  <select id="version">
+    <option value="1.20">1.20</option>
+    <option value="1.21">1.21</option>
+  </select>
+
+  <button id="find">Найти сборку</button>
+  <p id="result"></p>
+</body>
+</html>
