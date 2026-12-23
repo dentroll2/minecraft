@@ -125,3 +125,25 @@ select, .builder button {
   text-decoration: none;
   font-weight: bold;
 }
+/* ===== Карточки с картинками ===== */
+.card-flex { display: flex; gap: 15px; align-items: flex-start; }
+.card-img {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.card-body h3 { margin: 5px 0; }
+.card-body p { margin: 5px 0 10px; }
+.download-btn {
+  display: inline-block;
+  background: #43b581;
+  color: #fff;
+  padding: 8px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.15s;
+}
+.download-btn:hover { background: #36a06f; }
