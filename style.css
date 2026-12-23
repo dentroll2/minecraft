@@ -85,3 +85,43 @@ select, .builder button {
   border-radius: 5px;
   min-height: 40px;
 }
+/* ===== Кнопки категорий ===== */
+.category-buttons { display: flex; gap: 10px; margin-bottom: 15px; }
+.cat-btn {
+  flex: 1;
+  padding: 14px;
+  font-size: 15px;
+  border: 2px solid #3498db;
+  background: #fff;
+  color: #3498db;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.cat-btn:hover { background: #eaf4fd; }
+.cat-btn.selected { background: #3498db; color: #fff; }
+
+/* ===== Страница результатов ===== */
+.results-wrap { max-width: 700px; margin: 40px auto; padding: 0 15px; }
+.results-wrap h2 { color: #2c3e50; }
+.result-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+}
+.result-card h3 { margin: 5px 0; }
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 12px;
+  border-radius: 10px;
+  background: #3498db;
+  color: #fff;
+}
+.result-card a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: bold;
+}
