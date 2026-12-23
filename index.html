@@ -8,20 +8,23 @@
 </head>
 <body>
 
-  <!-- Первый экран -->
   <section class="hero">
     <div class="hero-content">
       <h1>Minecraft Build Picker</h1>
-      <p>Сайт подбирает шейдеры, моды и текстурпаки под твой компьютер.
-         Выбери видеокарту и версию игры — и получи готовую сборку,
-         которая пойдёт без лагов.</p>
+      <p>Сайт подбирает шейдеры, моды и текстурпаки под твой компьютер
+         и стиль игры — от PvP до улучшения ванильного мира.</p>
       <button id="startBtn">Создать сборку</button>
     </div>
   </section>
 
-  <!-- Блок подбора -->
   <section class="builder" id="builder">
-    <h2>Подбери сборку под свой ПК</h2>
+    <h2>Создай свою сборку</h2>
+    <p>Выбери стиль игры, видеокарту и версию — откроется страница с подходящими модами.</p>
+
+    <div class="category-buttons">
+      <button class="cat-btn" data-category="pvp">Для PvP</button>
+      <button class="cat-btn" data-category="vanilla">Улучшение ванильного Minecraft</button>
+    </div>
 
     <select id="gpu">
       <option value="weak">Слабая (встроенная, GT 1030)</option>
@@ -30,12 +33,19 @@
     </select>
 
     <select id="version">
-      <option value="1.20">1.20</option>
+      <option value="1.8.9">1.8.9</option>
+      <option value="1.12.2">1.12.2</option>
+      <option value="1.16.5">1.16.5</option>
+      <option value="1.18.2">1.18.2</option>
+      <option value="1.19.4">1.19.4</option>
+      <option value="1.20.1">1.20.1</option>
+      <option value="1.20.4">1.20.4</option>
       <option value="1.21">1.21</option>
+      <option value="1.21.4">1.21.4</option>
+      <option value="1.21.8">1.21.8</option>
     </select>
 
-    <button id="find">Найти сборку</button>
-    <p id="result"></p>
+    <button id="createBuild">Создать сборку</button>
   </section>
 
   <script src="script.js"></script>
