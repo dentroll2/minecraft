@@ -1,4 +1,3 @@
-// Все версии для удобства
 var ALL = ["1.8.9","1.12.2","1.16.5","1.18.2","1.19.4","1.20.1","1.20.4","1.21","1.21.4","1.21.8"];
 var MODERN = ["1.20.1","1.20.4","1.21","1.21.4","1.21.8"];
 
@@ -7,53 +6,63 @@ var packs = [
   { name: "Faithful 32x PvP", type: "текстурпак", category: "pvp", minGpu: "weak",
     versions: ALL,
     desc: "Классика пвп: чёткие текстуры, отлично видно мечи и броню.",
-    link: "https://modrinth.com/resourcepack/faithful-32x" },
+    image: "images/faithful.jpg",
+    file: "downloads/faithful-32x.zip" },
 
   { name: "TimeDeo 2K", type: "текстурпак", category: "pvp", minGpu: "weak",
     versions: ["1.8.9","1.12.2","1.16.5","1.18.2","1.19.4","1.20.1","1.21"],
     desc: "Популярный пак для Hypixel и серверного пвп.",
-    link: "https://modrinth.com/resourcepacks?q=TimeDeo+2K" },
+    image: "images/timedeo.jpg",
+    file: "downloads/timedeo-2k.zip" },
 
   { name: "Better PvP Mod", type: "мод", category: "pvp", minGpu: "weak",
     versions: ["1.12.2","1.16.5","1.18.2","1.19.4","1.20.1","1.21"],
-    desc: "Мини-карта на экране, быстрая смена брони и другие удобства для пвп.",
-    link: "https://modrinth.com/mods?q=Better+PvP" },
+    desc: "Мини-карта, быстрая смена брони и другие удобства для пвп.",
+    image: "images/betterpvp.jpg",
+    file: "downloads/betterpvp.zip" },
 
   // ===== УЛУЧШЕНИЕ ВАНИЛЬНОГО =====
   { name: "Sodium", type: "мод", category: "vanilla", minGpu: "weak",
     versions: MODERN,
     desc: "Увеличивает FPS в несколько раз, почти не меняя игру. Нужен Fabric.",
-    link: "https://modrinth.com/mod/sodium" },
+    image: "images/sodium.jpg",
+    file: "downloads/sodium.zip" },
 
   { name: "Lithium", type: "мод", category: "vanilla", minGpu: "weak",
     versions: MODERN,
     desc: "Ускоряет игру изнутри: мир и механики работают быстрее. Нужен Fabric.",
-    link: "https://modrinth.com/mod/lithium" },
+    image: "images/lithium.jpg",
+    file: "downloads/lithium.zip" },
 
   { name: "Iris", type: "мод", category: "vanilla", minGpu: "weak",
     versions: MODERN,
     desc: "Позволяет ставить шейдеры. Ставится вместе с Sodium. Нужен Fabric.",
-    link: "https://modrinth.com/mod/iris" },
+    image: "images/iris.jpg",
+    file: "downloads/iris.zip" },
 
   { name: "BSL Shaders", type: "шейдер", category: "vanilla", minGpu: "mid",
     versions: MODERN,
     desc: "Красивая тень, вода и свет. Работает через Iris.",
-    link: "https://modrinth.com/shader/bsl-shaders" },
+    image: "images/bsl.jpg",
+    file: "downloads/bsl-shaders.zip" },
 
   { name: "Complementary Reimagined", type: "шейдер", category: "vanilla", minGpu: "mid",
     versions: MODERN,
     desc: "Очень красивый шейдер, дружит со слабыми видеокартами.",
-    link: "https://modrinth.com/shader/complementary-reimagined" },
+    image: "images/complementary.jpg",
+    file: "downloads/complementary.zip" },
 
   { name: "Fresh Animations", type: "текстурпак", category: "vanilla", minGpu: "weak",
     versions: MODERN,
     desc: "Мобы и жители получают плавные анимации, как в новых играх.",
-    link: "https://modrinth.com/resourcepack/fresh-animations" },
+    image: "images/fresh.jpg",
+    file: "downloads/fresh-animations.zip" },
 
   { name: "Bare Bones", type: "текстурпак", category: "vanilla", minGpu: "weak",
     versions: ALL,
     desc: "Минималистичные текстуры — разгружает слабые ПК.",
-    link: "https://modrinth.com/resourcepacks?q=Bare+Bones" }
+    image: "images/barebones.jpg",
+    file: "downloads/bare-bones.zip" }
 ];
 
 var gpuRank = { weak: 1, mid: 2, strong: 3 };
@@ -80,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 3. Кнопка «Создать сборку» — переходим на страницу результатов
+  // 3. Кнопка «Создать сборку» — переход на страницу результатов
   var createBtn = document.getElementById('createBuild');
   if (createBtn) {
     createBtn.addEventListener('click', function () {
@@ -92,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 4. Страница результатов — собираем и показываем паки
+  // 4. Страница результатов — карточки с картинкой и кнопкой скачивания
   var resultsBox = document.getElementById('results');
   if (resultsBox) {
     var params = new URLSearchParams(window.location.search);
@@ -122,10 +131,15 @@ document.addEventListener('DOMContentLoaded', function () {
         var card = document.createElement('div');
         card.className = 'result-card';
         card.innerHTML =
-          '<span class="badge">' + p.type + '</span>' +
-          '<h3>' + p.name + '</h3>' +
-          '<p>' + p.desc + '</p>' +
-          '<a href="' + p.link + '" target="_blank">Открыть на Modrinth →</a>';
+          '<div class="card-flex">' +
+            '<img class="card-img" src="' + p.image + '" alt="' + p.name + '">' +
+            '<div class="card-body">' +
+              '<span class="badge">' + p.type + '</span>' +
+              '<h3>' + p.name + '</h3>' +
+              '<p>' + p.desc + '</p>' +
+              '<a class="download-btn" href="' + p.file + '" download>Скачать</a>' +
+            '</div>' +
+          '</div>';
         resultsBox.appendChild(card);
       }
     }
