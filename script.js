@@ -24,3 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+document.addEventListener('DOMContentLoaded', function () {
+  var startBtn = document.getElementById('startBtn');
+  if (startBtn) {
+    startBtn.addEventListener('click', function () {
+      document.getElementById('builder').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+});
